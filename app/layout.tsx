@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Montserrat } from 'next/font/google';
 import 'modern-normalize/modern-normalize.css';
 import './globals.css';
+import Providers from '@/components/Providers/Providers';
 
 const montserrat = Montserrat({
   subsets: ['latin', 'cyrillic'],
@@ -26,7 +27,11 @@ export default function RootLayout({
 }) {
   return (
     <html lang="uk" className={montserrat.variable}>
-      <body>{children}</body>
+      <body>
+        <Providers>
+          {children}
+        </Providers>
+      </body>
     </html>
   );
 }
