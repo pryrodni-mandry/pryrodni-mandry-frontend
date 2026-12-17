@@ -1,5 +1,17 @@
-// import css from './Loader.module.css';
+import css from './Loader.module.css';
 
-export default function Loader() {
-  return <></>;
+type LoaderProps = {
+  fullScreen?: boolean;
+};
+
+export default function Loader({ fullScreen = false }: LoaderProps) {
+  return (
+    <div
+      className={fullScreen ? `${css.wrapper} ${css.fullScreen}` : css.wrapper}
+      role="status"
+      aria-label="Завантаження"
+    >
+      <span className={css.spinner} />
+    </div>
+  );
 }
