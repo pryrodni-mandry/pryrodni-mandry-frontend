@@ -25,9 +25,3 @@
     padding: 64px;
   }
 }
-
-@media screen and (min-width: 1440px) {
-  .modal {
-    padding: 64px;
-  }
-}
