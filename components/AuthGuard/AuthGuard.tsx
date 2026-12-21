@@ -22,7 +22,7 @@ export default function AuthGuard({ children }: AuthGuardProps) {
   }, [isAuthChecked, isAuthenticated, router]);
 
   if (!isAuthChecked) {
-    return <Loader />;
+    return <Loader fullScreen />;
   }
 
   if (!isAuthenticated) {
