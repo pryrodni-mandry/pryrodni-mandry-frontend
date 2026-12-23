@@ -1,0 +1,146 @@
+.header {
+  background-color: var(--color-scheme-2-background);
+}
+
+.container {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0px 20px;
+}
+
+.nav,
+.actions {
+  display: none;
+}
+
+.burger {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: row;
+  gap: 12px;
+  padding: 4px;
+  border: 1px solid var(--color-scheme-2-border);
+  border-radius: 6px;
+  background: var(--opacity-neutral-darkest-5);
+  color: inherit;
+  cursor: pointer;
+  transition:
+    background-color 250ms ease,
+    color 250ms ease;
+}
+
+.burger:hover,
+.burger:focus-visible {
+  background-color: var(--color-mantis-dark);
+  border-color: transparent;
+  color: var(--color-white);
+}
+
+.burger:active {
+  background-color: var(--color-mantis-darker);
+  border-color: transparent;
+  color: var(--color-white);
+}
+
+.userBar {
+  display: none;
+}
+
+.navList {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.navLink {
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--color-scheme-2-text);
+  transition: color 250ms ease;
+}
+
+.navLink:hover,
+.navLink:focus-visible,
+.active {
+  color: var(--color-mantis-dark);
+}
+
+.publish {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  padding: 4px 10px;
+  background-color: var(--color-mantis-dark);
+  color: var(--color-white);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.5;
+  white-space: nowrap;
+  transition:
+    background-color 250ms ease,
+    color 250ms ease;
+}
+
+.publish:hover,
+.publish:focus-visible {
+  background-color: var(--color-mantis-lighter);
+  border: 1px solid var(--color-mantis-dark);
+  color: var(--color-scheme-2-text);
+}
+
+.publish:active {
+  background-color: var(--color-mantis-dark);
+  color: var(--color-white);
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding: 16px 32px;
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-left: auto;
+  }
+
+  .burger {
+    margin-left: 0;
+  }
+}
+
+@media (min-width: 1440px) {
+  .container {
+    padding: 0 64px;
+    gap: 32px;
+  }
+
+  .nav {
+    display: block;
+    margin-left: auto;
+  }
+  .actions {
+    margin-left: 0;
+  }
+
+  .userBar {
+    display: block;
+  }
+
+  .burger {
+    display: none;
+  }
+
+  .publish {
+    font-size: 20px;
+  }
+}
