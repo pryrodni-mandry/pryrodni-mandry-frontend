@@ -10,7 +10,7 @@ export default function AuthBar() {
       </Link>
       <Link href={ROUTES.REGISTER} className={css.register}>
         Реєестрація
-      </Link>{' '}
+      </Link>
     </div>
   );
 }

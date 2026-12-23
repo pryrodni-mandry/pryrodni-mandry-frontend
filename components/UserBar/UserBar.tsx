@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { useAuthStore } from '@/lib/store/authStore';
-import Icon from '../Icon/Icon';
+import Icon from '@/components/Icon/Icon';
 import css from './UserBar.module.css';
 
 export default function UserBar() {

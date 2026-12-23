@@ -4,10 +4,10 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useAuthStore } from '@/lib/store/authStore';
 import { ROUTES } from '@/constants/routes';
-import Logo from '../Logo/Logo';
-import Icon from '../Icon/Icon';
-import AuthBar from '../AuthBar/AuthBar';
-import UserBar from '../UserBar/UserBar';
+import Logo from '@/components/Logo/Logo';
+import Icon from '@/components/Icon/Icon';
+import AuthBar from '@/components/AuthBar/AuthBar';
+import UserBar from '@/components/UserBar/UserBar';
 import css from './Header.module.css';
 
 const guestLinks = [

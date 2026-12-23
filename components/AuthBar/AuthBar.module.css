@@ -15,10 +15,9 @@
   font-size: 20px;
   line-height: 1.5;
   transition:
-    background-color,
-    border-color,
-    color,
-    250ms ease;
+    background-color 250ms ease,
+    border-color 250ms ease,
+    color 250ms ease;
 }
 
 .login {
