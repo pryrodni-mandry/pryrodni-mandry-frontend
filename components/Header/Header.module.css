@@ -1,4 +1,6 @@
 .header {
+  position: relative;
+  z-index: 20;
   background-color: var(--color-scheme-2-background);
 }
 
@@ -9,7 +11,8 @@
   width: 100%;
   max-width: 1440px;
   margin: 0 auto;
-  padding: 20px;
+  padding: 0 20px; /* padding: 20px; */
+  min-height: var(--header-height);
 }
 
 .nav,
@@ -104,7 +107,7 @@
 
 @media (min-width: 768px) {
   .container {
-    padding: 20px 32px;
+    padding: 0 32px; /* padding: 20px 32px; */
   }
 
   .actions {
@@ -121,7 +124,7 @@
 
 @media (min-width: 1440px) {
   .container {
-    padding: 16px 64px;
+    padding: 0 64px; /* padding: 16px 64px; */
     gap: 32px;
   }
 

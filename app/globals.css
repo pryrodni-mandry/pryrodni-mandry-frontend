@@ -44,6 +44,8 @@
   --color-red: #b00101;
 
   --font-family: var(--font-montserrat), sans-serif;
+
+  --header-height: 70px;
 }
 
 html {
