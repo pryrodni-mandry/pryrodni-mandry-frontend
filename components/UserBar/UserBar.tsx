@@ -1,19 +1,45 @@
 'use client';
 
+import { useState } from 'react';
 import Image from 'next/image';
+import { useRouter } from 'next/navigation';
+import { useQueryClient } from '@tanstack/react-query';
 import { useAuthStore } from '@/lib/store/authStore';
+import { logout } from '@/lib/api/authApi';
+import { ROUTES } from '@/constants/routes';
 import Icon from '@/components/Icon/Icon';
+import ConfirmModal from '@/components/ConfirmModal/ConfirmModal';
 import css from './UserBar.module.css';
 
-export default function UserBar() {
+type UserBarProps = {
+  onLogout?: () => void;
+};
+
+export default function UserBar({ onLogout }: UserBarProps) {
+  const router = useRouter();
+  const queryClient = useQueryClient();
   const user = useAuthStore((state) => state.user);
+  const clearUser = useAuthStore((state) => state.clearUser);
+
+  const [isConfirmOpen, setIsConfirmOpen] = useState(false);
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
 
   if (!user) {
     return null;
   }
 
-  // TODO(#13): відкрити ConfirmModal і виконати вихід
-  const handleLogoutClick = () => {};
+  const handleLogoutConfirm = async () => {
+    setIsLoggingOut(true);
+
+    try {
+      await logout();
+    } catch {}
+
+    clearUser();
+    queryClient.clear();
+    router.replace(ROUTES.HOME);
+    onLogout?.();
+  };
 
   return (
     <div className={css.bar}>
@@ -38,11 +64,23 @@ export default function UserBar() {
       <button
         type="button"
         className={css.logout}
-        onClick={handleLogoutClick}
+        onClick={handleLogoutConfirm}
         aria-label="Вийти"
       >
         <Icon name="logout" />
       </button>
+
+      {isConfirmOpen && (
+        <ConfirmModal
+          title="Ви точно хочете вийти?"
+          description="Ми будемо сумувати за вами!"
+          confirmButtonText="Вийти"
+          cancelButtonText="Відмінити"
+          onConfirm={handleLogoutConfirm}
+          onCancel={() => setIsConfirmOpen(false)}
+          isLoading={isLoggingOut}
+        />
+      )}
     </div>
   );
 }

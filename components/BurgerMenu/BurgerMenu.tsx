@@ -8,6 +8,7 @@ import { ROUTES } from '@/constants/routes';
 import { guestLinks, isLinkActive, userLinks } from '@/constants/navigation';
 import AuthBar from '@/components/AuthBar/AuthBar';
 import UserBar from '@/components/UserBar/UserBar';
+import { useScrollLock } from '@/lib/hooks/useScrollLock';
 import css from './BurgerMenu.module.css';
 
 type BurgerMenuProps = {
@@ -20,13 +21,7 @@ export default function BurgerMenu({ onClose }: BurgerMenuProps) {
 
   const links = isAuthenticated ? userLinks : guestLinks;
 
-  useEffect(() => {
-    document.body.style.overflow = 'hidden';
-
-    return () => {
-      document.body.style.overflow = '';
-    };
-  }, []);
+  useScrollLock();
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -59,7 +54,7 @@ export default function BurgerMenu({ onClose }: BurgerMenuProps) {
               <Link
                 href={href}
                 onClick={onClose}
-                className={`${css.link} ${isLinkActive(pathName, href) ? css.sctive : ''}`}
+                className={`${css.link} ${isLinkActive(pathName, href) ? css.active : ''}`}
               >
                 {label}
               </Link>
@@ -78,7 +73,7 @@ export default function BurgerMenu({ onClose }: BurgerMenuProps) {
             >
               Опублікувати статтю
             </Link>
-            <UserBar />
+            <UserBar onLogout={onClose} />
           </>
         ) : (
           <div className={css.mobileOnly} onClick={onClose}>
