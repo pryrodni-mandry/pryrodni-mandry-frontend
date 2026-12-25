@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
+import toast from 'react-hot-toast';
 import { useRouter } from 'next/navigation';
 import { useQueryClient } from '@tanstack/react-query';
 import { useAuthStore } from '@/lib/store/authStore';
@@ -33,7 +34,11 @@ export default function UserBar({ onLogout }: UserBarProps) {
 
     try {
       await logout();
-    } catch {}
+    } catch {
+      toast.error('Не вдалося вийти. Перевірте з’єднання та спробуйте ще раз.');
+      setIsLoggingOut(false);
+      return;
+    }
 
     clearUser();
     queryClient.clear();
@@ -64,7 +69,7 @@ export default function UserBar({ onLogout }: UserBarProps) {
       <button
         type="button"
         className={css.logout}
-        onClick={handleLogoutConfirm}
+        onClick={() => setIsConfirmOpen(true)}
         aria-label="Вийти"
       >
         <Icon name="logout" />
