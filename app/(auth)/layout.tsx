@@ -11,7 +11,7 @@ export default function AuthLayout({
   return (
     <div className={css.wrapper}>
       <AuthHeader />
-      <main>
+      <main className={css.main}>
         <MainAuthNav />
         {children}
       </main>

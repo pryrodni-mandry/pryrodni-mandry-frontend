@@ -3,7 +3,7 @@ import css from './AuthHeader.module.css';
 
 export default function AuthHeader() {
   return (
-    <header className={css.header}>
+    <header>
       <div className={css.container}>
         <Logo />
       </div>
