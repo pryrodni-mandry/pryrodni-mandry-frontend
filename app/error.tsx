@@ -1,5 +1,7 @@
 'use client';
 
+import Button from '@/components/Button/Button';
+
 export default function ErrorPage({
   error,
   reset,
@@ -11,9 +13,7 @@ export default function ErrorPage({
     <div>
       <h1>Something went wrong</h1>
       <p>{error.message}</p>
-      <button type="button" onClick={reset}>
-        Try again
-      </button>
+      <Button onClick={reset}>Try again</Button>
     </div>
   );
 }
