@@ -25,3 +25,20 @@
     padding: 64px;
   }
 }
+
+.closeButton {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: inline-flex;
+  padding: 4px;
+  border: none;
+  background: none;
+  color: var(--color-scheme-2-text);
+  transition: color 250ms ease;
+}
+
+.closeButton:hover,
+.closeButton:focus-visible {
+  color: var(--color-mantis-dark);
+}

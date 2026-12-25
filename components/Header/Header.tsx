@@ -18,19 +18,19 @@ export default function Header() {
   const isAuthChecked = useAuthStore((state) => state.isAuthChecked);
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
 
-  const [isMenuOpen, setisMenuOpen] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const links = isAuthenticated ? userLinks : guestLinks;
 
-  const toggleMenu = () => setisMenuOpen((prev) => !prev);
-  const closeMenu = () => setisMenuOpen(false);
+  const toggleMenu = () => setIsMenuOpen((prev) => !prev);
+  const closeMenu = () => setIsMenuOpen(false);
 
   return (
     <header className={css.header}>
       <div className={css.container}>
         <Logo />
 
-        <nav className={css.nav} aria-label="Головна навігіція">
+        <nav className={css.nav} aria-label="Головна навігація">
           <ul className={css.navList}>
             {links.map(({ href, label }) => (
               <li key={href}>
@@ -62,12 +62,11 @@ export default function Header() {
           </div>
         )}
 
-        {/* TODO(#11): відкривати BurgerMenu*/}
         <button
           type="button"
           className={css.burger}
           onClick={toggleMenu}
-          aria-label={isMenuOpen ? 'Закрити меню' : 'Відкрити мен'}
+          aria-label={isMenuOpen ? 'Закрити меню' : 'Відкрити меню'}
           aria-expanded={isMenuOpen}
           aria-controls="burger-menu"
         >

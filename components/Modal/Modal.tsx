@@ -2,6 +2,8 @@
 
 import { useEffect, type ReactNode, type MouseEvent } from 'react';
 import { createPortal } from 'react-dom';
+import Icon from '@/components/Icon/Icon';
+import { useScrollLock } from '@/lib/hooks/useScrollLock';
 import css from './Modal.module.css';
 
 type ModalProps = {
@@ -10,17 +12,20 @@ type ModalProps = {
 };
 
 export default function Modal({ onClose, children }: ModalProps) {
+  useScrollLock();
+
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') {
+        e.stopPropagation();
+        onClose();
+      }
     };
 
     document.addEventListener('keydown', handleKeyDown);
-    document.body.style.overflow = 'hidden';
 
     return () => {
       document.removeEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = '';
     };
   }, [onClose]);
 
@@ -31,6 +36,14 @@ export default function Modal({ onClose, children }: ModalProps) {
   return createPortal(
     <div className={css.backdrop} onClick={handleBackdropClick}>
       <div className={css.modal} role="dialog" aria-modal="true">
+        <button
+          type="button"
+          className={css.closeButton}
+          onClick={onClose}
+          aria-label="Закрити"
+        >
+          <Icon name="close" />
+        </button>
         {children}
       </div>
     </div>,
