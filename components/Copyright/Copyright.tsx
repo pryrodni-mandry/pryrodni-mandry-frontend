@@ -1,5 +1,7 @@
-// import css from './Copyright.module.css';
+import css from './Copyright.module.css';
 
 export default function Copyright() {
-  return <></>;
+  const year = new Date().getFullYear();
+
+  return <p className={css.coryright}>&copy; {year} Природні Мандри</p>;
 }

@@ -1,0 +1,9 @@
+.footer {
+  padding: 27px;
+}
+
+@media (min-width: 1440px) {
+  .footer {
+    padding: 24px;
+  }
+}
