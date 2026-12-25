@@ -8,7 +8,7 @@ export default function AuthBar() {
       <Button href={ROUTES.LOGIN} variant="secondary">
         Вхід
       </Button>
-      <Button href={ROUTES.REGISTER}>Реєестрація</Button>
+      <Button href={ROUTES.REGISTER}>Реєстрація</Button>
     </div>
   );
 }
