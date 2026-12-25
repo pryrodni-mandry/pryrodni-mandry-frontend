@@ -22,31 +22,6 @@
 
 .burger {
   margin-left: auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 4px;
-  border: 1px solid var(--color-scheme-2-border);
-  border-radius: 6px;
-  background: var(--opacity-neutral-darkest-5);
-  color: inherit;
-  cursor: pointer;
-  transition:
-    background-color 250ms ease,
-    color 250ms ease;
-}
-
-.burger:hover,
-.burger:focus-visible {
-  background-color: var(--color-mantis-dark);
-  border-color: transparent;
-  color: var(--color-white);
-}
-
-.burger:active {
-  background-color: var(--color-mantis-darker);
-  border-color: transparent;
-  color: var(--color-white);
 }
 
 .userBar {
@@ -71,38 +46,6 @@
 .navLink:focus-visible,
 .active {
   color: var(--color-mantis-dark);
-}
-
-.publish {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 6px;
-  padding: 4px 10px;
-  border: 1px solid var(--color-mantis-dark);
-  background-color: var(--color-mantis-dark);
-  color: var(--color-white);
-  font-weight: 500;
-  font-size: 16px;
-  line-height: 1.5;
-  white-space: nowrap;
-  transition:
-    background-color 250ms ease,
-    border-color 250ms ease,
-    color 250ms ease;
-}
-
-.publish:hover,
-.publish:focus-visible {
-  background-color: var(--color-mantis-lighter);
-  border-color: var(--color-mantis-dark);
-  color: var(--color-scheme-2-text);
-}
-
-.publish:active {
-  background-color: var(--color-mantis-dark);
-  border-color: var(--color-mantis-dark);
-  color: var(--color-white);
 }
 
 @media (min-width: 768px) {
@@ -140,7 +83,7 @@
     display: block;
   }
 
-  .burger {
+  .header .burger {
     display: none;
   }
 

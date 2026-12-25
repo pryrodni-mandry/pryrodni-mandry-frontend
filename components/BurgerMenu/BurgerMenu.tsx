@@ -7,6 +7,7 @@ import { useAuthStore } from '@/lib/store/authStore';
 import { ROUTES } from '@/constants/routes';
 import { guestLinks, isLinkActive, userLinks } from '@/constants/navigation';
 import AuthBar from '@/components/AuthBar/AuthBar';
+import Button from '@/components/Button/Button';
 import UserBar from '@/components/UserBar/UserBar';
 import { useScrollLock } from '@/lib/hooks/useScrollLock';
 import css from './BurgerMenu.module.css';
@@ -66,13 +67,13 @@ export default function BurgerMenu({ onClose }: BurgerMenuProps) {
       <div className={css.bottom}>
         {isAuthenticated ? (
           <>
-            <Link
+            <Button
               href={ROUTES.NEW_STORY}
               onClick={onClose}
-              className={`${css.publish} ${css.mobileOnly}`}
+              className={css.mobileOnly}
             >
               Опублікувати статтю
-            </Link>
+            </Button>
             <UserBar onLogout={onClose} />
           </>
         ) : (

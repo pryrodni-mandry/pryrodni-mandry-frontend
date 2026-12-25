@@ -8,6 +8,7 @@ import { ROUTES } from '@/constants/routes';
 import { guestLinks, isLinkActive, userLinks } from '@/constants/navigation';
 import Logo from '@/components/Logo/Logo';
 import Icon from '@/components/Icon/Icon';
+import Button from '@/components/Button/Button';
 import AuthBar from '@/components/AuthBar/AuthBar';
 import UserBar from '@/components/UserBar/UserBar';
 import BurgerMenu from '@/components/BurgerMenu/BurgerMenu';
@@ -49,9 +50,7 @@ export default function Header() {
           <div className={css.actions}>
             {isAuthenticated ? (
               <>
-                <Link href={ROUTES.NEW_STORY} className={css.publish}>
-                  Опублікувати статтю
-                </Link>
+                <Button href={ROUTES.NEW_STORY}>Опублікувати статтю</Button>
                 <div className={css.userBar}>
                   <UserBar />
                 </div>
@@ -62,8 +61,9 @@ export default function Header() {
           </div>
         )}
 
-        <button
-          type="button"
+        <Button
+          variant="secondary"
+          iconOnly
           className={css.burger}
           onClick={toggleMenu}
           aria-label={isMenuOpen ? 'Закрити меню' : 'Відкрити меню'}
@@ -71,7 +71,7 @@ export default function Header() {
           aria-controls="burger-menu"
         >
           <Icon name={isMenuOpen ? 'close' : 'menu'} />
-        </button>
+        </Button>
       </div>
 
       {isMenuOpen && <BurgerMenu onClose={closeMenu} />}

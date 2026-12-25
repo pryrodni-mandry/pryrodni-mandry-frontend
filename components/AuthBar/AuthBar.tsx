@@ -1,16 +1,14 @@
-import Link from 'next/link';
 import { ROUTES } from '@/constants/routes';
+import Button from '@/components/Button/Button';
 import css from './AuthBar.module.css';
 
 export default function AuthBar() {
   return (
     <div className={css.bar}>
-      <Link href={ROUTES.LOGIN} className={css.login}>
+      <Button href={ROUTES.LOGIN} variant="secondary">
         Вхід
-      </Link>
-      <Link href={ROUTES.REGISTER} className={css.register}>
-        Реєестрація
-      </Link>
+      </Button>
+      <Button href={ROUTES.REGISTER}>Реєстрація</Button>
     </div>
   );
 }
