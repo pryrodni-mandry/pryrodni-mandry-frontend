@@ -1,5 +1,5 @@
 import PageTitle from '@/components/PageTitle/PageTitle';
-import css from './AuthFormHeader.module.css';
+import css from './AuthFormTitle.module.css';
 
 type AuthFormHeaderProps = {
   title: string;
